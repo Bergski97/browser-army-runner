@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="nb">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="theme-color" content="#101528" />
+    <meta name="description" content="Armé Runner – et raskt nettleserspill der du bygger en hær, velger porter og slår bossene." />
+    <title>Armé Runner</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main id="game-shell" aria-label="Armé Runner">
+      <canvas id="game-canvas" width="540" height="960" aria-label="Spillområde: styr den blå hæren gjennom broen"></canvas>
+      <div class="screen-shade" aria-hidden="true"></div>
+
+      <header id="hud" class="hud">
+        <div class="hud-top">
+          <div class="army-counter">
+            <span class="army-badge" aria-hidden="true">◆</span>
+            <div>
+              <strong id="army-count">10</strong>
+              <span>SOLDATER</span>
+            </div>
+          </div>
+          <div class="hud-actions">
+            <button id="sound-button" class="icon-button" type="button" aria-label="Slå lyd av" aria-pressed="true">♪</button>
+            <button id="pause-button" class="icon-button" type="button" aria-label="Pause">Ⅱ</button>
+          </div>
+        </div>
+        <div class="wave-row">
+          <span id="wave-label">BØLGE 1 / 3</span>
+          <span id="enemy-label">VELG NESTE PORT</span>
+        </div>
+        <div class="progress-track" aria-hidden="true"><div id="progress-fill"></div></div>
+      </header>
+
+      <div id="bottom-hint" class="bottom-hint">Dra for å styre <span>•</span> A/D eller ←/→</div>
+
+      <section id="start-screen" class="overlay start-screen">
+        <div class="start-content">
+          <div class="eyebrow">NETTLESERSPILL</div>
+          <h1>ARMÉ<br /><span>RUNNER</span></h1>
+          <p class="tagline">Velg porter. Bygg hæren.<br />Knus bossene.</p>
+          <div class="how-to">
+            <div><span class="step-icon blue">↔</span><p><strong>Styr hæren</strong><small>Dra, bruk mus eller piltaster</small></p></div>
+            <div><span class="step-icon yellow">+</span><p><strong>Velg riktig port</strong><small>Få flere soldater og ×2-bonuser</small></p></div>
+            <div><span class="step-icon red">⌁</span><p><strong>Vinn kampene</strong><small>Hæren skyter automatisk</small></p></div>
+          </div>
+          <button id="start-button" class="primary-button" type="button">SPILL NÅ <span>▶</span></button>
+          <p class="small-print">Ingen nedlasting · Ingen registrering</p>
+        </div>
+      </section>
+
+      <section id="pause-screen" class="overlay hidden" aria-label="Pauset">
+        <div class="dialog-card">
+          <div class="eyebrow">TA EN PAUSE</div>
+          <h2>PAUSE</h2>
+          <p>Hæren venter på deg.</p>
+          <button id="resume-button" class="primary-button" type="button">FORTSETT</button>
+          <button id="restart-from-pause" class="secondary-button" type="button">Start på nytt</button>
+        </div>
+      </section>
+
+      <section id="end-screen" class="overlay hidden" aria-label="Spillet er over">
+        <div class="dialog-card">
+          <div id="end-eyebrow" class="eyebrow">OPPDRAG FULLFØRT</div>
+          <h2 id="end-title">SEIER!</h2>
+          <p id="end-message">Broen er trygg. Godt kjempet, sjef!</p>
+          <div class="stats">
+            <div><strong id="stat-soldiers">0</strong><span>SOLDATER IGJEN</span></div>
+            <div><strong id="stat-kills">0</strong><span>FIENDER SLÅTT</span></div>
+            <div><strong id="stat-score">0</strong><span>POENG</span></div>
+          </div>
+          <button id="restart-button" class="primary-button" type="button">SPILL IGJEN <span>↻</span></button>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./src/game.js"></script>
+  </body>
+</html>
